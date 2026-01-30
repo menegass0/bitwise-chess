@@ -1,0 +1,6 @@
+[options]
+prefix = /opt/gtk
+buildtype = debug
+
+[properties]
+

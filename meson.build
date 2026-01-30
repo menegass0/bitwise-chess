@@ -7,8 +7,17 @@ gtk = dependency('gtk4')
 #   install_dir: get_option('datadir') / 'bitwise_chess'
 # )
 
+sources = [
+  'main.c',
+  'style.c',
+  'piece.c',
+  'state.c'
+]
+
+
 executable(
   'bitwise_chess',
-  ['main.c', 'style.c'],
+  sources,
   dependencies: gtk
 )
+

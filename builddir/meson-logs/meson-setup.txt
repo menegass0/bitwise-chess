@@ -1,0 +1,21 @@
+The Meson build system
+Version: 1.10.1
+Source dir: /home/jaozin/Área de trabalho/bitwise_chess
+Build dir: /home/jaozin/Área de trabalho/bitwise_chess/builddir
+Build type: native build
+Project name: bitwise_chess
+Project version: undefined
+C compiler for the host machine: cc (gcc 15.2.1 "cc (GCC) 15.2.1 20260103")
+C linker for the host machine: cc ld.bfd 2.45.1
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Dependency gtk4 found: YES 4.20.3 (cached)
+Build targets in project: 1
+
+bitwise_chess undefined
+
+  User defined options
+    buildtype: debug
+    prefix   : /opt/gtk
+
+Found ninja-1.13.2 at /usr/bin/ninja

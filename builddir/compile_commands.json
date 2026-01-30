@@ -1,0 +1,26 @@
+[
+  {
+    "directory": "/home/jaozin/Área de trabalho/bitwise_chess/builddir",
+    "command": "cc -Ibitwise_chess.p -I. -I.. -I/usr/include/gtk-4.0 -I/usr/include/pango-1.0 -I/usr/include/fribidi -I/usr/include/harfbuzz -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/cairo -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/pixman-1 -I/usr/include/graphene-1.0 -I/usr/lib/graphene-1.0/include -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O0 -g -mfpmath=sse -msse -msse2 -DWITH_GZFILEOP -pthread -MD -MQ bitwise_chess.p/main.c.o -MF bitwise_chess.p/main.c.o.d -o bitwise_chess.p/main.c.o -c ../main.c",
+    "file": "../main.c",
+    "output": "bitwise_chess.p/main.c.o"
+  },
+  {
+    "directory": "/home/jaozin/Área de trabalho/bitwise_chess/builddir",
+    "command": "cc -Ibitwise_chess.p -I. -I.. -I/usr/include/gtk-4.0 -I/usr/include/pango-1.0 -I/usr/include/fribidi -I/usr/include/harfbuzz -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/cairo -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/pixman-1 -I/usr/include/graphene-1.0 -I/usr/lib/graphene-1.0/include -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O0 -g -mfpmath=sse -msse -msse2 -DWITH_GZFILEOP -pthread -MD -MQ bitwise_chess.p/style.c.o -MF bitwise_chess.p/style.c.o.d -o bitwise_chess.p/style.c.o -c ../style.c",
+    "file": "../style.c",
+    "output": "bitwise_chess.p/style.c.o"
+  },
+  {
+    "directory": "/home/jaozin/Área de trabalho/bitwise_chess/builddir",
+    "command": "cc -Ibitwise_chess.p -I. -I.. -I/usr/include/gtk-4.0 -I/usr/include/pango-1.0 -I/usr/include/fribidi -I/usr/include/harfbuzz -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/cairo -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/pixman-1 -I/usr/include/graphene-1.0 -I/usr/lib/graphene-1.0/include -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O0 -g -mfpmath=sse -msse -msse2 -DWITH_GZFILEOP -pthread -MD -MQ bitwise_chess.p/piece.c.o -MF bitwise_chess.p/piece.c.o.d -o bitwise_chess.p/piece.c.o -c ../piece.c",
+    "file": "../piece.c",
+    "output": "bitwise_chess.p/piece.c.o"
+  },
+  {
+    "directory": "/home/jaozin/Área de trabalho/bitwise_chess/builddir",
+    "command": "cc -Ibitwise_chess.p -I. -I.. -I/usr/include/gtk-4.0 -I/usr/include/pango-1.0 -I/usr/include/fribidi -I/usr/include/harfbuzz -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/glycin-2 -I/usr/include/cairo -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/pixman-1 -I/usr/include/graphene-1.0 -I/usr/lib/graphene-1.0/include -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O0 -g -mfpmath=sse -msse -msse2 -DWITH_GZFILEOP -pthread -MD -MQ bitwise_chess.p/state.c.o -MF bitwise_chess.p/state.c.o.d -o bitwise_chess.p/state.c.o -c ../state.c",
+    "file": "../state.c",
+    "output": "bitwise_chess.p/state.c.o"
+  }
+]
