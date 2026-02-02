@@ -1,5 +1,6 @@
 #include "state.h"
 #include "piece.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 static const uint8_t back_rank[8] = {
@@ -48,6 +49,32 @@ AppState *regenerateTable(void) {
     reverseList(list);
 
     return state;
+}
+
+void calcMoves(AppState * state, Piece * piece){
+    if(piece->type == 0){
+        //check if white
+        if(((piece->position_color_moved >> 6) & 0x01) == 1){
+            state->possible_moves = 0; 
+            __uint8_t x = ((piece->position_color_moved >> 3) & 0x07);
+            __uint8_t y = (piece->position_color_moved & 0x07);
+
+            state->possible_moves |= 1ULL << (63 - (((x - 1) * 8) + y));
+
+            // check if haven't already moved once
+            if(((piece->position_color_moved >> 7) & 0x01) != 1){
+                state->possible_moves |= 1ULL << (63 - (((x - 2) * 8) + y));
+            }
+        }
+
+        for(int i = 63; i >= 0; i--){
+            printf("%ld", (state->possible_moves >> i) & 1);
+            if(i % 8 == 0){
+                printf("\n");
+            }
+        }
+        printf("\n");
+    }
 }
 
 // void freeState(AppState *state) {

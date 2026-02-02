@@ -1,14 +1,13 @@
 // #include <cstdlib>
 #include <gtk/gtk.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "piece.h"
 #include "style.h"
 #include "state.h"
 
-
-// static const char *white_pieces[] = {
-//     "♙", "♖", "♘", "♗", "♕", "♔"
-// };
+// initial table positions
+uint64_t occupied = 0xFFFF00000000FFFFULL;
 
 static const char * pieces_char[] = {
     "♟", "♜", "♞", "♝", "♛", "♚"
@@ -18,6 +17,45 @@ char *int_to_str(int v, char *buf, size_t size) {
     snprintf(buf, size, "%d", v);
     return buf;
 }
+
+typedef struct {
+  uint8_t x;
+  uint8_t y;
+} Coords;
+
+static void
+checkIfpiece (GtkButton *button,
+             gpointer   data)
+{
+  AppState * state = data;
+
+  if(state->selected == 0){
+
+    uint8_t pos = GPOINTER_TO_INT(
+      g_object_get_data(G_OBJECT(button), "pos")
+    );
+
+    uint8_t x = (pos >> 3) & 0x07;
+    uint8_t y = pos & 0x07;
+
+    printf("x=%d y=%d\n", x, y);
+
+    Piece * piece = getItemAtCoords(state->list, x, y); 
+
+    if(piece){
+      state->selected = 1;
+
+      calcMoves(state, piece);
+
+      g_print("piece->x: %d piece->y: %d\n", (piece->position_color_moved >> 3) & 0x07, piece->position_color_moved & 0x07);
+    }
+  }else{
+    
+  }
+
+  
+}
+
 
 static void
 activate (GtkApplication *app, gpointer user_data)
@@ -42,33 +80,46 @@ activate (GtkApplication *app, gpointer user_data)
     for (int y = 0; y < 8; y++) {
       GtkWidget *cell = gtk_frame_new(NULL);
 
-      // char buf[32];
+      // GtkWidget * label = gtk_label_new("");
 
-      GtkWidget * label = gtk_label_new("");
+      GtkWidget * button = gtk_button_new_with_label ("");
+      gtk_widget_add_css_class(button, "button");
 
 
       if (x == 0) {
         Piece * piece = getItemAtPosition(state->list, y);
-        gtk_label_set_text(GTK_LABEL (label), pieces_char[piece->type]);
+        gtk_button_set_label(GTK_BUTTON (button), pieces_char[piece->type]);
       }
 
       if(x == 1){
-        gtk_label_set_text(GTK_LABEL (label), pieces_char[0]);
+        gtk_button_set_label(GTK_BUTTON (button), pieces_char[0]);
       }
 
       if(x == 6){
-        gtk_label_set_text(GTK_LABEL (label), pieces_char[0]);
-        gtk_widget_add_css_class(label, "white");
+        gtk_button_set_label(GTK_BUTTON (button), pieces_char[0]);
+        gtk_widget_add_css_class(button, "white");
       }
 
       if(x == 7){
         Piece * piece = getItemAtPosition(state->list, 24+y);
-        gtk_label_set_text(GTK_LABEL (label), pieces_char[piece->type]);
-        gtk_widget_add_css_class(label, "white");
+        gtk_button_set_label(GTK_BUTTON (button), pieces_char[piece->type]);
+        gtk_widget_add_css_class(button, "white");
       }
       
-      gtk_frame_set_child(GTK_FRAME (cell), GTK_WIDGET (label));
+      __uint8_t pos = (x << 3) | y;
+
+      // g_print("%d \n", (pos >> 3) & 0x07);
+
+      gtk_frame_set_child(GTK_FRAME (cell), GTK_WIDGET (button));
       gtk_widget_set_size_request(cell, 64, 64);
+
+      g_object_set_data(
+        G_OBJECT(button),
+        "pos",
+        GINT_TO_POINTER(pos)
+      );
+
+      g_signal_connect (button, "clicked", G_CALLBACK (checkIfpiece), state);
 
       gtk_widget_add_css_class(cell, "cell");
       gtk_widget_add_css_class(cell, (y + x) % 2 ? "dark" : "light");

@@ -76,7 +76,7 @@ Piece * getItemAtCoords(PieceList * list, __uint8_t x, __uint8_t y){
     Piece * current = list->head;
 
     while(current != NULL){
-        if(((current->position_color_moved >> 3) & 0x03) == x  && current->position_color_moved & 0x03){
+        if(((current->position_color_moved >> 3) & 0x07) == x  && ((current->position_color_moved & 0x07) == y)){
             return current;
         }         
 
