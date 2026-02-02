@@ -1,4 +1,5 @@
 #include "state.h"
+#include "piece.h"
 #include <stdlib.h>
 
 static const uint8_t back_rank[8] = {
@@ -43,6 +44,8 @@ AppState *regenerateTable(void) {
         if (p)
             pushList(list, p);
     }
+
+    reverseList(list);
 
     return state;
 }

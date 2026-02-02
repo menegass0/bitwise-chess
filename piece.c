@@ -33,11 +33,67 @@ char * returnBinary(int num) {
     return bin;
 }
 
+void reverseList(PieceList *list) {
+    Piece *prev = NULL;
+    Piece *curr = list->head;
+    Piece *next = NULL;
+
+    while (curr) {
+        next = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = next;
+    }
+
+    list->head = prev;
+}
+
+
+Piece * getItemAtPosition(PieceList * list, int position){
+    if(list->head == NULL)
+        return NULL;
+    
+    Piece * current = list->head;
+    __uint8_t count = 0;
+
+    while(current != NULL){
+        if(count == position){
+            return current;
+        }
+
+        current = current->next;
+
+        count++;
+    }
+
+    return NULL;
+}
+
+Piece * getItemAtCoords(PieceList * list, __uint8_t x, __uint8_t y){
+    if(list->head == NULL)
+        return NULL;
+    
+    Piece * current = list->head;
+
+    while(current != NULL){
+        if(((current->position_color_moved >> 3) & 0x03) == x  && current->position_color_moved & 0x03){
+            return current;
+        }         
+
+        current = current->next;
+    }
+
+    return NULL;
+}
 
 void printPiecesPositions(PieceList * list){
     for (Piece *p = list->head; p != NULL; p = p->next) {
-        printf("%s-%d-%d\n", returnBinary(p->position_color_moved), (p->position_color_moved >> 3) & 0x07, p->position_color_moved & 0x07);
+        printPiece(p);
     }
+}
+
+void printPiece(Piece * p){
+    printf("%s-%d-%d\n", returnBinary(p->position_color_moved), (p->position_color_moved >> 3) & 0x07, p->position_color_moved & 0x07);
 }
 
 // void freeList(PieceList *list) {

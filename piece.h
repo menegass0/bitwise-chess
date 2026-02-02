@@ -20,5 +20,10 @@ Piece *createPiece(uint8_t position_color_moved, uint8_t type);
 void pushList(PieceList *list, Piece *piece);
 // void freeList(PieceList *list);
 void printPiecesPositions(PieceList * list);
+void printPiece(Piece * p);
+void reverseList(PieceList *list);
+
+Piece * getItemAtCoords(PieceList * list, __uint8_t x, __uint8_t y);
+Piece * getItemAtPosition(PieceList * list, int position);
 
 #endif

@@ -1,8 +1,23 @@
 // #include <cstdlib>
 #include <gtk/gtk.h>
-// #include <stdio.h>
+#include <stdio.h>
+#include "piece.h"
 #include "style.h"
 #include "state.h"
+
+
+// static const char *white_pieces[] = {
+//     "♙", "♖", "♘", "♗", "♕", "♔"
+// };
+
+static const char * pieces_char[] = {
+    "♟", "♜", "♞", "♝", "♛", "♚"
+};
+
+char *int_to_str(int v, char *buf, size_t size) {
+    snprintf(buf, size, "%d", v);
+    return buf;
+}
 
 static void
 activate (GtkApplication *app, gpointer user_data)
@@ -11,7 +26,7 @@ activate (GtkApplication *app, gpointer user_data)
 
   GtkWidget *window;
   GtkWidget *grid; 
-  // AppState * state = user_data;
+  AppState * state = user_data;
 
   /* create a new window, and set its title */
   window = gtk_application_window_new (app);
@@ -28,9 +43,31 @@ activate (GtkApplication *app, gpointer user_data)
       GtkWidget *cell = gtk_frame_new(NULL);
 
       // char buf[32];
-      // GtkWidget * label = gtk_label_new(int_to_str(x, buf, sizeof(buf)));
+
+      GtkWidget * label = gtk_label_new("");
+
+
+      if (x == 0) {
+        Piece * piece = getItemAtPosition(state->list, y);
+        gtk_label_set_text(GTK_LABEL (label), pieces_char[piece->type]);
+      }
+
+      if(x == 1){
+        gtk_label_set_text(GTK_LABEL (label), pieces_char[0]);
+      }
+
+      if(x == 6){
+        gtk_label_set_text(GTK_LABEL (label), pieces_char[0]);
+        gtk_widget_add_css_class(label, "white");
+      }
+
+      if(x == 7){
+        Piece * piece = getItemAtPosition(state->list, 24+y);
+        gtk_label_set_text(GTK_LABEL (label), pieces_char[piece->type]);
+        gtk_widget_add_css_class(label, "white");
+      }
       
-      // gtk_frame_set_child(GTK_FRAME (cell), GTK_WIDGET (label));
+      gtk_frame_set_child(GTK_FRAME (cell), GTK_WIDGET (label));
       gtk_widget_set_size_request(cell, 64, 64);
 
       gtk_widget_add_css_class(cell, "cell");
@@ -55,9 +92,10 @@ main (int    argc,
 
   AppState *state = regenerateTable();
   printPiecesPositions(state->list);
+  printf("\n\n");
 
   app = gtk_application_new ("org.gtk.example", G_APPLICATION_DEFAULT_FLAGS);
-  g_signal_connect (app, "activate", G_CALLBACK (activate), NULL);
+  g_signal_connect (app, "activate", G_CALLBACK (activate), state);
   status = g_application_run (G_APPLICATION (app), argc, argv);
   g_object_unref (app);
 
